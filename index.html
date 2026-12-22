@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body id="top">
 
@@ -147,6 +147,7 @@
             <h2 id="passport-title" class="passport-title">Stamp Collection</h2>
           </div>
           <div class="passport-head__actions">
+            <button type="button" id="passport-iou-btn" class="passport-btn passport-btn--gold is-hidden">View Secret I.O.U. &#8599;</button>
             <button type="button" id="passport-surprise-btn" class="passport-btn passport-btn--gold">Surprise Me: Random Unfound Stamp &#127922;</button>
             <button type="button" id="passport-close-btn" class="passport-btn" aria-label="Close passport">Close</button>
           </div>
@@ -177,6 +178,10 @@
           <div class="passport-stat">
             <span class="passport-stat__label">Riddles Solved</span>
             <strong id="passport-stat-riddles" class="passport-stat__val">0 / 25</strong>
+          </div>
+          <div class="passport-stat">
+            <span class="passport-stat__label">J-Card</span>
+            <strong id="passport-stat-jcard" class="passport-stat__val">Locked</strong>
           </div>
         </div>
 
@@ -321,6 +326,21 @@
     </div>
   </dialog>
 
+  <!-- Secret Letterpress Keepsake Voucher (#iou-dialog) -->
+  <dialog id="iou-dialog" class="iou-modal" aria-labelledby="iou-title">
+    <div class="iou-voucher">
+      <div class="iou-voucher__inner">
+        <p class="iou-voucher__stamp">SECRET UNLOCKED &middot; 100 / 100 STAMPS + BOOTLEG J-CARD</p>
+        <div class="iou-voucher__bottle-wrap">
+          <img class="iou-voucher__bottle" src="assets/cutouts/cutout-klein.webp" alt="Glass Klein bottle">
+        </div>
+        <h2 id="iou-title" class="iou-voucher__title">I.O.U. one trip to Cliff Stoll&rsquo;s workshop</h2>
+        <p class="iou-voucher__footer">OAKLAND, CALIFORNIA &middot; ONE SIDE &middot; ZERO VOLUME &middot; GOOD FOR TWO &middot; LOVE, PAIGE</p>
+        <button type="button" id="iou-close-btn" class="iou-voucher__close" aria-label="Close I.O.U. voucher">Close</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Full Archive Modal (All 423+ Photos & Videos) -->
   <dialog id="gallery-dialog" class="archive-modal" aria-labelledby="gallery-dialog-title">
     <div class="archive-modal__shell">
@@ -356,21 +376,21 @@
   </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="photos-data.js?v=28"></script>
-  <script src="photo-meta.js?v=28"></script>
-  <script src="supplemental-data.js?v=28"></script>
-  <script src="svg-overlays.js?v=28"></script>
-  <script src="svg-overlays-extra-a.js?v=28"></script>
-  <script src="svg-overlays-extra-b.js?v=28"></script>
-  <script src="svg-overlays-extra-c.js?v=28"></script>
-  <script src="svg-overlays-extra-d.js?v=28"></script>
-  <script src="svg-trivia-data.js?v=28"></script>
-  <script src="wrapped-data.js?v=28"></script>
-  <script src="timeline-data.js?v=28"></script>
-  <script src="map-data.js?v=28"></script>
-  <script src="map-view.js?v=28"></script>
-  <script src="soundtrack-data.js?v=28"></script>
-  <script src="cassette-data.js?v=28"></script>
-  <script src="app.js?v=28"></script>
+  <script src="photos-data.js?v=29"></script>
+  <script src="photo-meta.js?v=29"></script>
+  <script src="supplemental-data.js?v=29"></script>
+  <script src="svg-overlays.js?v=29"></script>
+  <script src="svg-overlays-extra-a.js?v=29"></script>
+  <script src="svg-overlays-extra-b.js?v=29"></script>
+  <script src="svg-overlays-extra-c.js?v=29"></script>
+  <script src="svg-overlays-extra-d.js?v=29"></script>
+  <script src="svg-trivia-data.js?v=29"></script>
+  <script src="wrapped-data.js?v=29"></script>
+  <script src="timeline-data.js?v=29"></script>
+  <script src="map-data.js?v=29"></script>
+  <script src="map-view.js?v=29"></script>
+  <script src="soundtrack-data.js?v=29"></script>
+  <script src="cassette-data.js?v=29"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>

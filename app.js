@@ -33,11 +33,27 @@
     return FALLBACK_ANIMS[index % FALLBACK_ANIMS.length];
   }
 
-  // Stamp Passport, Cutout Toys & Riddles Solved state (localStorage)
+  // Stamp Passport, Cutout Toys, Riddles & Secret I.O.U. state (localStorage)
   const PASSPORT_KEY = 'andrew2026_stamps';
   const CUTOUTS_KEY = 'andrew2026_cutouts';
   const RIDDLES_KEY = 'andrew2026_riddles';
+  const JCARD_KEY = 'andrew2026_jcard';
+  const IOU_SEEN_KEY = 'andrew2026_iou_seen';
   const TOTAL_CUTOUTS = 14;
+
+  function loadStoredFlag(key) {
+    try {
+      return localStorage.getItem(key) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function saveStoredFlag(key) {
+    try {
+      localStorage.setItem(key, '1');
+    } catch (_) {}
+  }
 
   function loadStoredSet(key) {
     try {
@@ -56,6 +72,8 @@
   let discoveredStamps = loadStoredSet(PASSPORT_KEY);
   let discoveredCutouts = loadStoredSet(CUTOUTS_KEY);
   let solvedRiddles = loadStoredSet(RIDDLES_KEY);
+  let jcardOpened = loadStoredFlag(JCARD_KEY);
+  let iouSeen = loadStoredFlag(IOU_SEEN_KEY);
   let grandmasterCelebrated = discoveredStamps.size >= ALL_SVG_OVERLAYS.length && ALL_SVG_OVERLAYS.length > 0;
 
   function getTotalRiddles() {
@@ -528,12 +546,14 @@
     const tDlg = document.getElementById('trivia-popover');
     const pDlg = document.getElementById('passport-dialog');
     const cDlg = document.getElementById('cassette-dialog');
+    const iDlg = document.getElementById('iou-dialog');
     const anyOpen =
       (galleryDialog && galleryDialog.open) ||
       (lightboxDialog && lightboxDialog.open) ||
       (tDlg && tDlg.open) ||
       (pDlg && pDlg.open) ||
-      (cDlg && cDlg.open);
+      (cDlg && cDlg.open) ||
+      (iDlg && iDlg.open);
     document.body.classList.toggle('modal-open', Boolean(anyOpen));
   }
 
@@ -1806,6 +1826,7 @@
       grandmasterCelebrated = true;
       spawnGoldenConfetti();
     }
+    checkIouEasterEgg();
 
     if (triviaPassportBtn) {
       triviaPassportBtn.textContent = `Open Field Passport (\u2605 ${discoveredStamps.size} / ${ALL_SVG_OVERLAYS.length}) \u2197`;
@@ -1919,6 +1940,8 @@
   const passportStatStamps = document.getElementById('passport-stat-stamps');
   const passportStatCutouts = document.getElementById('passport-stat-cutouts');
   const passportStatRiddles = document.getElementById('passport-stat-riddles');
+  const passportStatJcard = document.getElementById('passport-stat-jcard');
+  const passportIouBtn = document.getElementById('passport-iou-btn');
   const passportGrandmaster = document.getElementById('passport-grandmaster-note');
   const passportCategoriesEl = document.getElementById('passport-categories');
   const passportGridEl = document.getElementById('passport-grid');
@@ -1947,6 +1970,9 @@
     if (passportStatStamps) passportStatStamps.textContent = `${foundCount} / ${totalStamps}`;
     if (passportStatCutouts) passportStatCutouts.textContent = `${discoveredCutouts.size} / ${TOTAL_CUTOUTS}`;
     if (passportStatRiddles) passportStatRiddles.textContent = `${solvedRiddles.size} / ${totalRiddles}`;
+    if (passportStatJcard) passportStatJcard.textContent = jcardOpened ? '\u2713 Unfolded' : 'Locked';
+    const iouUnlocked = totalStamps > 0 && foundCount >= totalStamps && jcardOpened;
+    if (passportIouBtn) passportIouBtn.classList.toggle('is-hidden', !iouUnlocked);
     if (passportGrandmaster) {
       passportGrandmaster.classList.toggle('is-hidden', foundCount < totalStamps);
     }
@@ -2057,6 +2083,12 @@
     }
   }
 
+  if (passportIouBtn) {
+    passportIouBtn.addEventListener('click', () => {
+      if (passportDialog && passportDialog.open) passportDialog.close();
+      openIouVoucher(false);
+    });
+  }
   if (passportSurpriseBtn) {
     passportSurpriseBtn.addEventListener('click', () => {
       if (passportDialog && passportDialog.open) passportDialog.close();
@@ -2170,12 +2202,15 @@
     }
 
     openBtn.addEventListener('click', () => {
+      jcardOpened = true;
+      saveStoredFlag(JCARD_KEY);
       if (sheet) sheet.classList.remove('is-folded');
       if (foldBtn) foldBtn.textContent = 'Fold J-Card';
       if (!dlg.open) {
         dlg.showModal();
         syncBodyModalLock();
       }
+      checkIouEasterEgg();
     });
 
     if (foldBtn && sheet) {
@@ -2193,7 +2228,47 @@
     dlg.addEventListener('click', (e) => {
       if (e.target === dlg) dlg.close();
     });
-    dlg.addEventListener('close', syncBodyModalLock);
+    dlg.addEventListener('close', () => {
+      syncBodyModalLock();
+      checkIouEasterEgg();
+    });
+  }
+
+  // =========================================================================
+  // 5e. Secret Cliff Stoll Klein Bottle I.O.U. Easter Egg (#iou-dialog)
+  // =========================================================================
+
+  const iouDialog = document.getElementById('iou-dialog');
+  const iouCloseBtn = document.getElementById('iou-close-btn');
+
+  function openIouVoucher(celebrate = true) {
+    if (!iouDialog) return;
+    if (!iouDialog.open) {
+      iouDialog.showModal();
+      syncBodyModalLock();
+    }
+    if (celebrate) {
+      spawnGoldenConfetti();
+      playStampSound(true, true);
+    }
+  }
+
+  function checkIouEasterEgg() {
+    if (iouSeen) return;
+    const total = ALL_SVG_OVERLAYS.length;
+    if (total > 0 && discoveredStamps.size >= total && jcardOpened) {
+      iouSeen = true;
+      saveStoredFlag(IOU_SEEN_KEY);
+      openIouVoucher(true);
+    }
+  }
+
+  if (iouCloseBtn) iouCloseBtn.addEventListener('click', () => iouDialog.close());
+  if (iouDialog) {
+    iouDialog.addEventListener('click', (e) => {
+      if (e.target === iouDialog) iouDialog.close();
+    });
+    iouDialog.addEventListener('close', syncBodyModalLock);
   }
 
   // Photorealistic Nano Banana 3 Traveling Cloud ("it's been a really rad year")
@@ -2224,4 +2299,8 @@
   initCassetteJCard();
   renderCollageTapestry();
   initInlineMapSection();
+
+  if (params.get('preview-iou') === '1') {
+    openIouVoucher(true);
+  }
 })();
