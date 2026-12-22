@@ -188,6 +188,102 @@ a:focus-visible {
   50%      { opacity: 1; transform: scale(1.22) rotate(18deg); }
 }
 
+/* Cute Animated Floating San Francisco Cloud (#welcome-cloud) */
+.welcome-cloud {
+  position: absolute;
+  left: clamp(1.5rem, 6.5vw, 5.5rem);
+  top: clamp(7.2rem, 23dvh, 13.5rem);
+  z-index: 8;
+  width: clamp(290px, 28vw, 390px);
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 16px 34px rgba(13, 25, 44, 0.24));
+  animation: cloudDrift 7.2s ease-in-out infinite;
+  transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1), opacity 620ms ease;
+}
+
+.welcome-cloud:hover {
+  filter: drop-shadow(0 20px 40px rgba(13, 25, 44, 0.32));
+}
+
+.welcome-cloud.is-drifting-away {
+  animation: none;
+  transform: translate(60px, -48px) scale(1.06);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translate(0px, 0px); }
+  50%      { transform: translate(12px, -9px); }
+}
+
+.welcome-cloud__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.welcome-cloud__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.3rem 2.2rem 1.2rem 2.8rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.welcome-cloud__line {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.42rem, 2.05vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: #181A1D;
+}
+
+.welcome-cloud__line em {
+  font-style: italic;
+}
+
+.welcome-cloud__cta {
+  margin-top: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #B83B24;
+}
+
+.welcome-cloud__dismiss {
+  position: absolute;
+  top: 26%;
+  right: 12%;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(24, 26, 29, 0.22);
+  background-color: rgba(250, 246, 238, 0.85);
+  color: #46484E;
+  font-size: 0.9rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.welcome-cloud__dismiss:hover {
+  background-color: #181A1D;
+  border-color: #181A1D;
+  color: #FAF6EE;
+}
+
 .bernal-hero__scroll {
   position: absolute;
   left: 50%;
@@ -2738,6 +2834,17 @@ a:focus-visible {
   .svg-stamp {
     width: 56px;
   }
+  .welcome-cloud {
+    left: 50%;
+    top: auto;
+    bottom: 66px;
+    transform: translateX(-50%);
+    width: min(320px, 88vw);
+    animation: none;
+  }
+  .welcome-cloud.is-drifting-away {
+    transform: translate(-50%, -44px) scale(1.04);
+  }
   .passport-stats {
     grid-template-columns: 1fr;
   }
@@ -2755,6 +2862,7 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .bernal-hero__sparkle,
+  .welcome-cloud,
   .svg-stamp:not(.is-discovered)::after,
   .passport-slot.is-just-collected,
   .jcard-shell.is-spinning .jcard-reel--left,

@@ -12,15 +12,9 @@ window.TIMELINE_CHAPTERS = [
       "2026-03-31"
     ],
     "coords": "37.7476° N · 122.4150° W",
-    "heroPhotoIndex": 12,
+    "heroPhotoIndex": 19,
     "placesLine": "Mission Rock · La Mar · Precita Park · Charlie's Cafe · Amoeba Music",
-    "featuredPhotos": [
-      {
-        "src": "assets/featured/andrew-couch.jpg",
-        "caption": "Precita Park & Charlie's Cafe",
-        "place": "San Francisco"
-      }
-    ],
+    "featuredPhotos": [],
     "albumMonths": [
       "2026-02",
       "2026-03"
@@ -37,12 +31,14 @@ window.TIMELINE_CHAPTERS = [
       14,
       20,
       15,
-      3,
-      19
+      3
     ],
     "story": "",
     "highlights": [],
-    "theme": "paper"
+    "theme": "paper",
+    "excludeAlbumIndices": [
+      12
+    ]
   },
   {
     "id": "sf-spring",
@@ -59,13 +55,7 @@ window.TIMELINE_CHAPTERS = [
     "coords": "37.7577° N · 122.4041° W",
     "heroPhotoIndex": 54,
     "placesLine": "Vermont Street · Chase Center · Stanford · 3-Legged Dog Show · Wikipedia",
-    "featuredPhotos": [
-      {
-        "src": "assets/featured/byobw-dinos.jpg",
-        "caption": "Bring Your Own Big Wheel",
-        "place": "April 5"
-      }
-    ],
+    "featuredPhotos": [],
     "albumMonths": [
       "2026-04",
       "2026-05",
@@ -248,13 +238,7 @@ window.TIMELINE_CHAPTERS = [
     "coords": "37.9994° N · 122.5313° W",
     "heroPhotoIndex": 155,
     "placesLine": "Balboa Theatre Rocky Horror · Legion of Honor · Zine Fest · Marin County Civic Center",
-    "featuredPhotos": [
-      {
-        "src": "assets/featured/rocky-horror.jpg",
-        "caption": "Rocky Horror",
-        "place": "August 29"
-      }
-    ],
+    "featuredPhotos": [],
     "albumMonths": [
       "2026-08",
       "2026-09"
@@ -467,13 +451,7 @@ window.TIMELINE_CHAPTERS = [
     "coords": "35.3658° N · 120.8499° W",
     "heroPhotoIndex": 307,
     "placesLine": "Hearst Castle · Morro Rock · Madonna Inn · Poly Canyon · Big Sur",
-    "featuredPhotos": [
-      {
-        "src": "assets/featured/telescope.jpg",
-        "caption": "California coast",
-        "place": "November"
-      }
-    ],
+    "featuredPhotos": [],
     "albumMonths": [
       "2026-11"
     ],
