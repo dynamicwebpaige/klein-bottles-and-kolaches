@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>2026 | Andrew &amp; Paige</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111214'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23F4EFE6'%3E26%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css?v=25">
+</head>
+<body id="top">
+
+  <!-- Whisper-Minimal Floating Corner Overlay (Always unobtrusive, zero header bar) -->
+  <header class="float-chrome" aria-label="Primary navigation">
+    <a href="#top" class="float-pill">Andrew &amp; Paige &middot; 2026</a>
+    <nav class="float-chrome__right" aria-label="Quick links">
+      <button type="button" id="hdr-passport-btn" class="float-pill float-pill--gold" aria-label="Open stamp passport">&#9733; 0 / 100</button>
+      <button type="button" id="hdr-playlist-btn" class="float-pill" aria-controls="spotify-dock" aria-expanded="true">&#9835; Music</button>
+      <a href="#map-section" class="float-pill">Map</a>
+      <button type="button" id="hdr-all-photos" class="float-pill" data-open-dialog="gallery-dialog">All 423</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Cute Full-Bleed Bernal Hill Opening Banner -->
+    <section id="bernal-hero" class="bernal-hero" aria-label="Andrew and Paige 2026">
+      <img
+        id="bernal-hero-img"
+        class="bernal-hero__img"
+        src="assets/featured/bernal-banner.jpg"
+        alt="Bernal Hill in San Francisco"
+      >
+      <div class="bernal-hero__sky-veil" aria-hidden="true"></div>
+      <div class="bernal-hero__title">
+        <h1 class="bernal-hero__names">Andrew + Paige</h1>
+        <p class="bernal-hero__year">
+          <em>2026</em><span class="bernal-hero__sparkle" aria-hidden="true">&#10022;</span>
+        </p>
+      </div>
+      <button type="button" id="bernal-scroll-btn" class="bernal-hero__scroll" aria-label="Scroll to 2026 collage">&#8595;</button>
+    </section>
+
+    <!-- Continuous Edge-to-Edge Full-Bleed Photo Collage Tapestry (All 12 Chapters + 14 RGBA Cutouts) -->
+    <div id="collage-tapestry" class="collage-tapestry"></div>
+
+    <!-- 100vw Edge-to-Edge Full-Bleed Interactive Map -->
+    <section id="map-section" class="map-bleed" aria-label="2026 Map">
+      <div id="map-regions" class="map-float-tabs" role="tablist" aria-label="Zoom map to region"></div>
+      <div id="inline-map-canvas" class="map-canvas" aria-label="Interactive map of 2026 places"></div>
+    </section>
+
+    <!-- Full-Bleed Aspect-Matched Closing Triptych Finale (Zero cropped faces, zero blank footer) -->
+    <footer id="closing-frame" class="closing-bleed" aria-label="Merry Christmas Andrew">
+      <div class="closing-triptych">
+        <div class="closing-triptych__panel closing-triptych__panel--wide">
+          <img id="closing-wide-img" src="assets/featured/redwoods.jpg" alt="California coast" referrerpolicy="no-referrer">
+        </div>
+        <div class="closing-triptych__panel">
+          <img src="assets/featured/wedding-couch.jpg" alt="Andrew and Paige in Chicago">
+        </div>
+        <div class="closing-triptych__panel">
+          <img src="assets/featured/wedding-gaze.jpg" alt="Andrew and Paige">
+        </div>
+      </div>
+      <div class="closing-bleed__scrim" aria-hidden="true"></div>
+      <div class="closing-bleed__text">
+        <p class="closing-bleed__line">Merry Christmas, Andrew. <em>Love, Paige.</em></p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Persistent Floating Soundtrack Dock (Open Live Indie Tracks + Spotify Blend Launch) -->
+  <aside id="spotify-dock" class="spotify-dock" aria-label="2026 Soundtrack">
+    <audio id="bg-soundtrack" preload="metadata"></audio>
+    <div class="spotify-dock__panel">
+      <div class="spotify-dock__bar">
+        <span class="spotify-dock__label">
+          <span class="audio-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="soundtrack-dock-heading">2026 Soundtrack</span>
+        </span>
+        <div class="spotify-dock__controls">
+          <button type="button" id="jcard-open-btn" class="spotify-dock__jcard" aria-label="Open bootleg cassette J-card">J-CARD</button>
+          <button type="button" id="spotify-min-btn" class="spotify-dock__btn" aria-label="Minimize soundtrack">&minus;</button>
+        </div>
+      </div>
+      <div class="soundtrack-now">
+        <div class="soundtrack-now__meta">
+          <span id="soundtrack-track-title" class="soundtrack-now__title">2026 Soundtrack</span>
+          <span id="soundtrack-track-artist" class="soundtrack-now__artist">Andrew &amp; Paige</span>
+        </div>
+        <span id="soundtrack-track-count" class="soundtrack-now__count">1 / 1</span>
+      </div>
+      <div id="soundtrack-body" class="soundtrack-body">
+        <div class="soundtrack-transport">
+          <button type="button" id="soundtrack-prev-btn" class="soundtrack-step" aria-label="Previous track">&#9198;</button>
+          <button type="button" id="soundtrack-play-btn" class="soundtrack-play" aria-label="Play 2026 Soundtrack">
+            <span id="soundtrack-play-icon" class="soundtrack-play__icon" aria-hidden="true">&#9654;</span>
+            <span id="soundtrack-play-text">Play</span>
+          </button>
+          <button type="button" id="soundtrack-next-btn" class="soundtrack-step" aria-label="Next track">&#9197;</button>
+        </div>
+        <a
+          class="spotify-link"
+          href="https://open.spotify.com/playlist/37i9dQZF1EJCNqMBcJXolF"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Open Spotify Blend playlist in new tab"
+        >
+          <svg class="spotify-link__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.15a.75.75 0 1 1-.33-1.46c4.57-1.04 8.5-.6 11.66 1.33a.75.75 0 0 1 .25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.96-1.4a.94.94 0 1 1-.54-1.8c4.36-1.32 9.78-.68 13.48 1.6a.94.94 0 0 1 .31 1.29zm.13-3.4c-3.87-2.3-10.26-2.51-13.95-1.39a1.12 1.12 0 1 1-.65-2.15c4.24-1.29 11.3-1.04 15.75 1.6a1.12 1.12 0 0 1-1.15 1.94z"/>
+          </svg>
+          <span>Spotify Blend &#8599;</span>
+        </a>
+      </div>
+      <div id="spotify-embed-slot" class="spotify-dock__frame"></div>
+    </div>
+    <button type="button" id="spotify-restore-btn" class="spotify-restore" aria-label="Show soundtrack dock">&#9835; Music</button>
+  </aside>
+
+  <!-- Floating Bottom-Left Cutout Toy Toast -->
+  <div id="cutout-toast" class="cutout-toast" role="status" aria-live="polite" hidden>
+    <p id="cutout-toast-text" class="cutout-toast__text"></p>
+    <div class="cutout-toast__actions">
+      <button type="button" id="cutout-toast-photo" class="cutout-toast__btn cutout-toast__btn--primary">View Photo &#8599;</button>
+      <button type="button" id="cutout-toast-map" class="cutout-toast__btn">Map &#8599;</button>
+      <button type="button" id="cutout-toast-close" class="cutout-toast__close" aria-label="Dismiss toast">&times;</button>
+    </div>
+  </div>
+
+  <!-- 2026 Collectible Field Passport Modal (#passport-dialog) -->
+  <dialog id="passport-dialog" class="passport-modal" aria-labelledby="passport-title">
+    <div class="passport-shell">
+      <header class="passport-head">
+        <div class="passport-head__top">
+          <div>
+            <p class="passport-kicker">Andrew &amp; Paige &middot; 2026 Field Passport</p>
+            <h2 id="passport-title" class="passport-title">Stamp Collection</h2>
+          </div>
+          <div class="passport-head__actions">
+            <button type="button" id="passport-surprise-btn" class="passport-btn passport-btn--gold">Surprise Me: Random Unfound Stamp &#127922;</button>
+            <button type="button" id="passport-close-btn" class="passport-btn" aria-label="Close passport">Close</button>
+          </div>
+        </div>
+
+        <div class="passport-rank-row">
+          <div class="passport-rank-badge">
+            <span class="passport-rank-badge__label">Current Rank</span>
+            <strong id="passport-rank-name" class="passport-rank-badge__name">First Date at Mission Rock</strong>
+          </div>
+          <div class="passport-progress">
+            <div class="passport-progress__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="passport-progressbar">
+              <div id="passport-progress-fill" class="passport-progress__fill"></div>
+            </div>
+            <span id="passport-progress-label" class="passport-progress__label">0 / 100 stamps</span>
+          </div>
+        </div>
+
+        <div class="passport-stats" aria-label="Collection stats">
+          <div class="passport-stat">
+            <span class="passport-stat__label">Stamps</span>
+            <strong id="passport-stat-stamps" class="passport-stat__val">0 / 100</strong>
+          </div>
+          <div class="passport-stat">
+            <span class="passport-stat__label">Cutout Toys</span>
+            <strong id="passport-stat-cutouts" class="passport-stat__val">0 / 14</strong>
+          </div>
+          <div class="passport-stat">
+            <span class="passport-stat__label">Riddles Solved</span>
+            <strong id="passport-stat-riddles" class="passport-stat__val">0 / 25</strong>
+          </div>
+        </div>
+
+        <div id="passport-grandmaster-note" class="passport-grandmaster is-hidden">
+          <p class="passport-grandmaster__kicker">&#9733; 100 / 100 Grandmaster Unlocked &#9733;</p>
+          <p class="passport-grandmaster__body">You found every single hidden stamp, riddle, and inside joke from our entire year together. Thank you for making 2026 the best adventure of my life. Merry Christmas, Andrew. Love, Paige.</p>
+        </div>
+
+        <div id="passport-categories" class="passport-cats" role="tablist" aria-label="Filter stamps by category"></div>
+      </header>
+
+      <div class="passport-body">
+        <div id="passport-grid" class="passport-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Risograph Obscure-Trivia Popover Card (80 Stamps + Puzzles + Micro-Toys) -->
+  <dialog id="trivia-popover" class="trivia-modal" aria-labelledby="trivia-title">
+    <div class="trivia-card">
+      <div class="trivia-card__head">
+        <div id="trivia-svg" class="trivia-card__emblem" aria-hidden="true"></div>
+        <div class="trivia-card__meta">
+          <div class="trivia-card__badges">
+            <span id="trivia-tag" class="trivia-tag">OBSCURE TRIVIA</span>
+            <span id="trivia-num" class="trivia-num">STAMP #1 OF 100</span>
+          </div>
+          <h2 id="trivia-title" class="trivia-card__title"></h2>
+        </div>
+        <button type="button" id="trivia-close-x" class="trivia-close-x" aria-label="Close trivia card">&times;</button>
+      </div>
+
+      <p id="trivia-fact" class="trivia-card__fact"></p>
+
+      <div id="trivia-puzzle" class="trivia-puzzle is-hidden">
+        <p class="trivia-puzzle__label">? Quick Riddle</p>
+        <p id="trivia-puzzle-q" class="trivia-puzzle__q"></p>
+        <button type="button" id="trivia-puzzle-btn" class="trivia-puzzle__btn">Reveal Answer</button>
+        <p id="trivia-puzzle-a" class="trivia-puzzle__a is-hidden"></p>
+      </div>
+
+      <div id="trivia-toy" class="trivia-toy is-hidden"></div>
+
+      <div class="trivia-card__foot">
+        <button type="button" id="trivia-passport-btn" class="trivia-foot-btn trivia-foot-btn--primary">Open Field Passport (&#9733; 0 / 100) &#8599;</button>
+        <button type="button" id="trivia-next-btn" class="trivia-foot-btn">Next Random Trivia &#127922;</button>
+        <button type="button" id="trivia-close-btn" class="trivia-foot-btn">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Physical Risograph Fold-Out Bootleg Cassette J-Card Modal (#cassette-dialog) -->
+  <dialog id="cassette-dialog" class="cassette-modal" aria-labelledby="jcard-title">
+    <div class="jcard-toolbar">
+      <span id="jcard-toolbar-cat" class="jcard-toolbar__cat">AP-026 &middot; FOLD-OUT J-CARD INSERT</span>
+      <div class="jcard-toolbar__actions">
+        <button type="button" id="jcard-fold-btn" class="jcard-tool-btn">Fold J-Card</button>
+        <button type="button" id="jcard-close-btn" class="jcard-tool-btn jcard-tool-btn--dark" aria-label="Close J-card">Close</button>
+      </div>
+    </div>
+
+    <div class="jcard-stage">
+      <div id="jcard-sheet" class="jcard-sheet">
+
+        <!-- Panel 1: Front Cover Flap -->
+        <section class="jcard-panel jcard-panel--cover" aria-label="Cassette front cover">
+          <div class="jcard-spec-row">
+            <span id="jcard-spec" class="jcard-spec">TYPE II CrO2 &middot; HIGH BIAS &middot; 90 MIN</span>
+            <span class="jcard-badges" aria-hidden="true">
+              <span class="jcard-badge">STEREO</span>
+              <span class="jcard-badge">NR</span>
+            </span>
+          </div>
+
+          <div class="jcard-cover-art">
+            <img id="jcard-cover-img" src="assets/featured/stern-grove-tickets.jpg" alt="2026 Bootleg cover">
+          </div>
+
+          <div class="jcard-cover-copy">
+            <h2 id="jcard-title" class="jcard-cover-title">Andrew + Paige: 2026 Bootleg</h2>
+            <p id="jcard-subtitle" class="jcard-cover-sub"></p>
+          </div>
+
+          <button type="button" id="jcard-shell-btn" class="jcard-shell" aria-label="Play or pause cassette deck">
+            <svg class="jcard-shell__svg" viewBox="0 0 260 112" aria-hidden="true">
+              <rect x="3" y="3" width="254" height="106" rx="6" fill="#181A1D" stroke="#F3ECE0" stroke-width="2"/>
+              <rect x="16" y="14" width="228" height="62" rx="3" fill="#EFE7D8" stroke="#181A1D" stroke-width="1.5"/>
+              <rect x="16" y="14" width="228" height="14" fill="#B83B24"/>
+              <text x="24" y="24" font-family="monospace" font-size="8" fill="#FAF6EE" letter-spacing="1.4">AP-026 · SIDE A / B</text>
+              <text x="236" y="24" text-anchor="end" font-family="monospace" font-size="8" fill="#F6D27A">C-90</text>
+              <rect x="52" y="34" width="156" height="34" rx="17" fill="#181A1D"/>
+              <g class="jcard-reel jcard-reel--left">
+                <circle cx="84" cy="51" r="13" fill="#F3ECE0" stroke="#181A1D" stroke-width="1.5"/>
+                <circle cx="84" cy="51" r="5" fill="#181A1D"/>
+                <line x1="84" y1="38" x2="84" y2="64" stroke="#181A1D" stroke-width="2"/>
+                <line x1="71" y1="51" x2="97" y2="51" stroke="#181A1D" stroke-width="2"/>
+                <line x1="75" y1="42" x2="93" y2="60" stroke="#181A1D" stroke-width="1.6"/>
+              </g>
+              <g class="jcard-reel jcard-reel--right">
+                <circle cx="176" cy="51" r="13" fill="#F3ECE0" stroke="#181A1D" stroke-width="1.5"/>
+                <circle cx="176" cy="51" r="5" fill="#181A1D"/>
+                <line x1="176" y1="38" x2="176" y2="64" stroke="#181A1D" stroke-width="2"/>
+                <line x1="163" y1="51" x2="189" y2="51" stroke="#181A1D" stroke-width="2"/>
+                <line x1="167" y1="42" x2="185" y2="60" stroke="#181A1D" stroke-width="1.6"/>
+              </g>
+              <rect x="106" y="42" width="48" height="18" rx="2" fill="#2A2D33"/>
+              <polygon points="56,109 68,84 192,84 204,109" fill="#25282E" stroke="#464A52" stroke-width="1"/>
+              <circle cx="86" cy="98" r="4" fill="#121316"/>
+              <circle cx="174" cy="98" r="4" fill="#121316"/>
+            </svg>
+            <span id="jcard-shell-status" class="jcard-shell__status">&#9654; Tap Cassette to Spin Deck</span>
+          </button>
+        </section>
+
+        <!-- Panel 2: Narrow Vertical Cassette Spine -->
+        <aside class="jcard-panel jcard-panel--spine" aria-label="Cassette spine">
+          <span id="jcard-spine-cat" class="jcard-spine__cat">AP-026</span>
+          <span id="jcard-spine-text" class="jcard-spine__text">ANDREW + PAIGE 2026 &middot; PRECITA PARK PRESS</span>
+        </aside>
+
+        <!-- Panel 3: Side A Liner Notes -->
+        <section class="jcard-panel jcard-panel--side-a" aria-label="Side A liner notes">
+          <header class="jcard-side-head">
+            <span class="jcard-side-head__tag">SIDE A</span>
+            <span class="jcard-side-head__sub">LIVE SHOWS &amp; TAPE HAZE</span>
+          </header>
+          <ol id="jcard-side-a" class="jcard-tracklist"></ol>
+        </section>
+
+        <!-- Panel 4: Side B Liner Notes + Bonus Track + Colophon -->
+        <section class="jcard-panel jcard-panel--side-b" aria-label="Side B liner notes">
+          <header class="jcard-side-head">
+            <span class="jcard-side-head__tag">SIDE B</span>
+            <span class="jcard-side-head__sub">CHICAGO, TORONTO &amp; CHRISTMAS</span>
+          </header>
+          <ol id="jcard-side-b" class="jcard-tracklist"></ol>
+          <div id="jcard-bonus" class="jcard-bonus"></div>
+          <footer id="jcard-credits" class="jcard-colophon"></footer>
+        </section>
+
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Full Archive Modal (All 423+ Photos & Videos) -->
+  <dialog id="gallery-dialog" class="archive-modal" aria-labelledby="gallery-dialog-title">
+    <div class="archive-modal__shell">
+      <header class="archive-modal__head">
+        <div class="archive-modal__top">
+          <h2 id="gallery-dialog-title" class="archive-modal__title">All 423</h2>
+          <button type="button" class="archive-modal__close" data-close-dialog aria-label="Close archive">Close</button>
+        </div>
+        <div id="gallery-filters" class="tab-bar" role="tablist" aria-label="Filter archive"></div>
+      </header>
+      <div class="archive-modal__body">
+        <div id="gallery-grid" class="archive-grid"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Full-Screen Darkroom Lightbox (Photos + Playable Videos) -->
+  <dialog id="lightbox-dialog" class="lightbox" aria-label="Full-resolution viewer">
+    <div class="lightbox__stage">
+      <button type="button" id="lightbox-close" class="lightbox__close" aria-label="Close viewer">Close</button>
+      <button type="button" id="lightbox-prev" class="lightbox__nav lightbox__nav--prev" aria-label="Previous">&lsaquo;</button>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" class="lightbox__img" src="" alt="" referrerpolicy="no-referrer">
+        <video id="lightbox-video" class="lightbox__video is-hidden" controls playsinline></video>
+        <figcaption class="lightbox__caption">
+          <span id="lightbox-date" class="lightbox__date"></span>
+          <span id="lightbox-index" class="lightbox__index"></span>
+          <button type="button" id="lightbox-map-btn" class="lightbox__map-btn is-hidden">Map &#8599;</button>
+        </figcaption>
+      </figure>
+      <button type="button" id="lightbox-next" class="lightbox__nav lightbox__nav--next" aria-label="Next">&rsaquo;</button>
+    </div>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="photos-data.js?v=25"></script>
+  <script src="photo-meta.js?v=25"></script>
+  <script src="supplemental-data.js?v=25"></script>
+  <script src="svg-overlays.js?v=25"></script>
+  <script src="svg-overlays-extra-a.js?v=25"></script>
+  <script src="svg-overlays-extra-b.js?v=25"></script>
+  <script src="svg-overlays-extra-c.js?v=25"></script>
+  <script src="svg-overlays-extra-d.js?v=25"></script>
+  <script src="svg-trivia-data.js?v=25"></script>
+  <script src="wrapped-data.js?v=25"></script>
+  <script src="timeline-data.js?v=25"></script>
+  <script src="map-data.js?v=25"></script>
+  <script src="map-view.js?v=25"></script>
+  <script src="soundtrack-data.js?v=25"></script>
+  <script src="cassette-data.js?v=25"></script>
+  <script src="app.js?v=25"></script>
+</body>
+</html>
