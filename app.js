@@ -1372,7 +1372,50 @@
       syncPlayUI();
     };
 
+    let userPaused = false;
+    let unlockBound = false;
+    const UNLOCK_EVENTS = ['pointerdown', 'click', 'keydown', 'touchstart'];
+
+    const removeUnlockListeners = () => {
+      if (unlockBound) {
+        UNLOCK_EVENTS.forEach((ev) => window.removeEventListener(ev, handleFirstInteraction, true));
+        unlockBound = false;
+      }
+      if (playBtn) playBtn.classList.remove('needs-unlock');
+    };
+
+    const handleFirstInteraction = (e) => {
+      if (userPaused || !audio || !audio.paused) {
+        removeUnlockListeners();
+        return;
+      }
+      if (playBtn && e && e.target && playBtn.contains(e.target)) {
+        return;
+      }
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => removeUnlockListeners()).catch(() => {});
+      }
+    };
+
+    const bindUnlockListeners = () => {
+      if (unlockBound || userPaused) return;
+      unlockBound = true;
+      if (playBtn) playBtn.classList.add('needs-unlock');
+      UNLOCK_EVENTS.forEach((ev) => window.addEventListener(ev, handleFirstInteraction, true));
+    };
+
+    const tryAutoplay = () => {
+      if (!audio || userPaused || prefersReduced) return;
+      const p = audio.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => removeUnlockListeners()).catch(() => bindUnlockListeners());
+      }
+    };
+
     deckPlayIndex = (idx) => {
+      userPaused = false;
+      removeUnlockListeners();
       dock.classList.remove('is-minimized');
       loadTrack(idx, true);
     };
@@ -1380,32 +1423,36 @@
     deckTogglePlay = () => {
       if (!audio) return;
       if (audio.paused) {
+        userPaused = false;
+        removeUnlockListeners();
         audio.play().catch(() => {});
       } else {
+        userPaused = true;
+        removeUnlockListeners();
         audio.pause();
       }
     };
 
     if (audio) {
       loadTrack(0, false);
-      audio.addEventListener('play', syncPlayUI);
+      audio.addEventListener('play', () => {
+        removeUnlockListeners();
+        syncPlayUI();
+      });
       audio.addEventListener('pause', syncPlayUI);
       audio.addEventListener('ended', () => {
         if (tracks.length > 1) loadTrack(trackIdx + 1, true);
       });
+      tryAutoplay();
     }
 
     if (playBtn && audio) {
       playBtn.addEventListener('click', () => {
-        if (audio.paused) {
-          audio.play().catch(() => {});
-        } else {
-          audio.pause();
-        }
+        deckTogglePlay();
       });
     }
-    if (prevBtn) prevBtn.addEventListener('click', () => loadTrack(trackIdx - 1, true));
-    if (nextBtn) nextBtn.addEventListener('click', () => loadTrack(trackIdx + 1, true));
+    if (prevBtn) prevBtn.addEventListener('click', () => { userPaused = false; removeUnlockListeners(); loadTrack(trackIdx - 1, true); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { userPaused = false; removeUnlockListeners(); loadTrack(trackIdx + 1, true); });
 
     const setMinimized = (minimized) => {
       dock.classList.toggle('is-minimized', minimized);

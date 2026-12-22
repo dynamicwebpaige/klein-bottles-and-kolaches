@@ -1828,6 +1828,17 @@ a:focus-visible {
   border-color: var(--vermilion);
 }
 
+.soundtrack-play.needs-unlock {
+  border-color: rgba(246, 210, 122, 0.72);
+  box-shadow: 0 0 0 0 rgba(246, 210, 122, 0.48);
+  animation: soundtrackUnlockPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes soundtrackUnlockPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(246, 210, 122, 0.45); }
+  50%      { box-shadow: 0 0 0 6px rgba(246, 210, 122, 0); }
+}
+
 .soundtrack-play__icon {
   font-size: 0.68rem;
   color: var(--vermilion);
@@ -2748,6 +2759,7 @@ a:focus-visible {
   .passport-slot.is-just-collected,
   .jcard-shell.is-spinning .jcard-reel--left,
   .jcard-shell.is-spinning .jcard-reel--right,
+  .soundtrack-play.needs-unlock,
   .anim-spin svg,
   .anim-sway svg,
   .anim-float svg,
