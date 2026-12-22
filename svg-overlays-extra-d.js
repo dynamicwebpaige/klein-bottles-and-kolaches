@@ -352,57 +352,6 @@
         '<line x1="22" y1="114" x2="114" y2="114" stroke="currentColor" stroke-width="2"/>' +
         '<text x="68" y="136" text-anchor="middle" fill="currentColor" font-family="ui-monospace, Menlo, monospace" font-size="8" font-weight="700" letter-spacing="2.4">SUTRO TOWER</text>' +
       '</svg>'
-    },
-    {
-      id: "svg-pineapple-whole",
-      chapterId: "sf-november",
-      label: "Pineapple · Tepache",
-      mapId: "precita-park",
-      corner: "tr",
-      tone: "gold",
-      rotate: -6,
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 152" fill="none" aria-hidden="true">' +
-        '<path d="M64 10 L58 34 M64 10 L70 34 M48 16 L58 38 M80 16 L70 38 M38 28 L56 42 M90 28 L72 42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<ellipse cx="64" cy="82" rx="30" ry="40" stroke="currentColor" stroke-width="2.5"/>' +
-        '<path d="M40 64 L82 106 M46 50 L90 94 M36 80 L70 118" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<path d="M88 64 L46 106 M82 50 L38 94 M92 80 L58 118" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
-        '<circle cx="64" cy="70" r="2" fill="currentColor"/>' +
-        '<circle cx="54" cy="84" r="2" fill="currentColor"/>' +
-        '<circle cx="74" cy="84" r="2" fill="currentColor"/>' +
-        '<circle cx="64" cy="98" r="2" fill="currentColor"/>' +
-        '<text x="64" y="142" text-anchor="middle" fill="currentColor" font-family="ui-monospace, Menlo, monospace" font-size="8.2" font-weight="700" letter-spacing="2.4">PINEAPPLE</text>' +
-      '</svg>'
-    },
-    {
-      id: "svg-aloe-leaf",
-      chapterId: "sf-november",
-      label: "Grocery-Store Aloe Leaf",
-      mapId: "precita-park",
-      corner: "bl",
-      tone: "light",
-      rotate: 7,
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 136" fill="none" aria-hidden="true">' +
-        '<path d="M22 106 C38 74 68 38 124 18 C110 56 84 90 42 114 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<path d="M32 108 C54 80 82 48 114 26" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round" opacity="0.8"/>' +
-        '<path d="M36 84 L28 78 M52 64 L45 57 M72 44 L66 36 M94 29 L90 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M62 102 L70 108 M82 84 L90 88 M100 62 L108 65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
-        '<text x="74" y="128" text-anchor="middle" fill="currentColor" font-family="ui-monospace, Menlo, monospace" font-size="8.2" font-weight="700" letter-spacing="2.4">ALOE VERA</text>' +
-      '</svg>'
-    },
-    {
-      id: "svg-biscoff-cookies",
-      chapterId: "nyc-trip",
-      label: "Biscoff Cookies · In-Flight",
-      mapId: "nyc-momath",
-      corner: "tl",
-      tone: "vermilion",
-      rotate: -5,
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 116" fill="none" aria-hidden="true">' +
-        '<path d="M12 24 L18 32 L12 40 L18 48 L12 56 L18 64 L12 72 L18 80 L12 88 H148 L142 80 L148 72 L142 64 L148 56 L142 48 L148 40 L142 32 L148 24 Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>' +
-        '<rect x="26" y="34" width="108" height="44" rx="4" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 2.5"/>' +
-        '<text x="80" y="62" text-anchor="middle" fill="currentColor" font-family="Georgia, \'Times New Roman\', serif" font-size="18" font-weight="700" letter-spacing="2.4">BISCOFF</text>' +
-        '<text x="80" y="106" text-anchor="middle" fill="currentColor" font-family="ui-monospace, Menlo, monospace" font-size="7.8" font-weight="700" letter-spacing="2.4">IN-FLIGHT · 1932</text>' +
-      '</svg>'
     }
   ];
 })();

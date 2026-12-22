@@ -647,6 +647,37 @@ a:focus-visible {
 .cutout-anim-pavement img {
   animation: toyNeonMarquee 2.1s linear;
 }
+
+.cutout-anim-pineapple img {
+  animation: toyPineappleFizz 1.15s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+@keyframes toyPineappleFizz {
+  0%   { transform: rotate(var(--cut-tilt, 0deg)) scale(1); filter: drop-shadow(0 18px 28px rgba(6, 7, 10, 0.56)); }
+  30%  { transform: translateY(-14px) rotate(-10deg) scale(1.1); filter: drop-shadow(0 0 26px rgba(246, 210, 122, 0.92)); }
+  65%  { transform: translateY(-6px) rotate(6deg) scale(1.06); filter: drop-shadow(0 0 20px rgba(246, 210, 122, 0.72)); }
+  100% { transform: rotate(var(--cut-tilt, 0deg)) scale(1); filter: drop-shadow(0 18px 28px rgba(6, 7, 10, 0.56)); }
+}
+
+.cutout-anim-aloe img {
+  animation: toyAloeSway 1.5s ease-in-out;
+}
+@keyframes toyAloeSway {
+  0%   { transform: rotate(var(--cut-tilt, 0deg)) scale(1); }
+  25%  { transform: rotate(calc(var(--cut-tilt, 0deg) - 10deg)) scale(1.07); filter: drop-shadow(0 0 22px rgba(132, 218, 152, 0.78)); }
+  60%  { transform: rotate(calc(var(--cut-tilt, 0deg) + 9deg)) scale(1.05); filter: drop-shadow(0 0 22px rgba(132, 218, 152, 0.72)); }
+  100% { transform: rotate(var(--cut-tilt, 0deg)) scale(1); }
+}
+
+.cutout-anim-biscoff img {
+  animation: toyBiscoffPop 0.95s cubic-bezier(0.22, 1.45, 0.36, 1);
+}
+@keyframes toyBiscoffPop {
+  0%   { transform: rotate(var(--cut-tilt, 0deg)) scale(1); }
+  28%  { transform: translateY(-18px) rotate(-9deg) scale(1.14); filter: drop-shadow(0 0 24px rgba(226, 134, 72, 0.88)); }
+  58%  { transform: translateY(2px) rotate(7deg) scale(0.96, 1.06); }
+  80%  { transform: translateY(-6px) rotate(-3deg) scale(1.04); }
+  100% { transform: rotate(var(--cut-tilt, 0deg)) scale(1); }
+}
 @keyframes toyNeonMarquee {
   0%   { filter: drop-shadow(0 0 22px rgba(255, 86, 120, 0.95)); }
   20%  { filter: drop-shadow(0 0 28px rgba(255, 206, 72, 0.98)) brightness(1.12); }
@@ -2943,7 +2974,10 @@ a:focus-visible {
   .cutout-anim-skyspace img,
   .cutout-anim-kolache img,
   .cutout-anim-bucees img,
-  .cutout-anim-pavement img {
+  .cutout-anim-pavement img,
+  .cutout-anim-pineapple img,
+  .cutout-anim-aloe img,
+  .cutout-anim-biscoff img {
     animation: none !important;
   }
 }

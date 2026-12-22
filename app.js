@@ -20,9 +20,9 @@
 
   // Cute idle animation classes mapped to ALL SVG stamps
   const SPIN_IDS = new Set(['svg-amoeba', 'svg-dilla-donut', 'svg-pavement-crooked', 'svg-wikipedia', 'svg-numero-group', 'svg-electrical-audio']);
-  const SWAY_IDS = new Set(['svg-pacifica-kite', 'svg-pacifica-wave', 'svg-austin-bats', 'svg-charlie-brown-tree', 'svg-redwoods', 'svg-arboretum', 'svg-karl-fog', 'svg-j-church', 'svg-aloe-leaf']);
-  const FLOAT_IDS = new Set(['svg-klein', 'svg-euler-identity', 'svg-mobius-stoll', 'svg-contact', 'svg-griffith', 'svg-turrell', 'svg-stars', 'svg-ai-for-math', 'svg-knuth-tex', 'svg-momath', 'svg-fibonacci', 'svg-torus-knot', 'svg-konigsberg', 'svg-godel', 'svg-taxicab-1729', 'svg-pineapple-whole']);
-  const PULSE_IDS = new Set(['svg-mpc-hiphop', 'svg-madvillain-mask', 'svg-pupper', 'svg-sheriff-dog', 'svg-sterngrove', 'svg-valkyries', 'svg-warriors', 'svg-zep', 'svg-bernal-tower', 'svg-sf-sutro', 'svg-wowee-zowee', 'svg-brighten-corners', 'svg-csh-twin-fantasy', 'svg-tribe-low-end', 'svg-wutang-36', 'svg-outkast-aquemini', 'svg-quasimoto', 'svg-biscoff-cookies']);
+  const SWAY_IDS = new Set(['svg-pacifica-kite', 'svg-pacifica-wave', 'svg-austin-bats', 'svg-charlie-brown-tree', 'svg-redwoods', 'svg-arboretum', 'svg-karl-fog', 'svg-j-church']);
+  const FLOAT_IDS = new Set(['svg-klein', 'svg-euler-identity', 'svg-mobius-stoll', 'svg-contact', 'svg-griffith', 'svg-turrell', 'svg-stars', 'svg-ai-for-math', 'svg-knuth-tex', 'svg-momath', 'svg-fibonacci', 'svg-torus-knot', 'svg-konigsberg', 'svg-godel', 'svg-taxicab-1729']);
+  const PULSE_IDS = new Set(['svg-mpc-hiphop', 'svg-madvillain-mask', 'svg-pupper', 'svg-sheriff-dog', 'svg-sterngrove', 'svg-valkyries', 'svg-warriors', 'svg-zep', 'svg-bernal-tower', 'svg-sf-sutro', 'svg-wowee-zowee', 'svg-brighten-corners', 'svg-csh-twin-fantasy', 'svg-tribe-low-end', 'svg-wutang-36', 'svg-outkast-aquemini', 'svg-quasimoto']);
   const FALLBACK_ANIMS = ['anim-float', 'anim-sway', 'anim-pulse'];
 
   function getStampAnimClass(id, index = 0) {
@@ -39,7 +39,7 @@
   const RIDDLES_KEY = 'andrew2026_riddles';
   const JCARD_KEY = 'andrew2026_jcard';
   const IOU_SEEN_KEY = 'andrew2026_iou_seen';
-  const TOTAL_CUTOUTS = 14;
+  const TOTAL_CUTOUTS = 17;
 
   function loadStoredFlag(key) {
     try {
@@ -450,7 +450,12 @@
       { id: 'cutout-valkyries', src: 'assets/cutouts/cutout-valkyries.webp', fullSrc: 'assets/featured/valkyries-mural.jpg', title: 'Golden State Valkyries', date: 'September 2026', toast: 'Golden State Valkyries \u00B7 Chase Center', mapId: 'chase-center', pos: 'ml', width: 'clamp(130px, 13.5vw, 210px)', tilt: '-3deg', speed: '1.30' }
     ],
     'nyc-trip': [
-      { id: 'cutout-chandelier', src: 'assets/cutouts/cutout-chandelier.webp', albumIdx: 212, title: 'Met Opera Chandelier', date: 'October 2026', toast: 'Lincoln in the Bardo \u00B7 Metropolitan Opera', mapId: 'nyc-met-opera', pos: 'tr', width: 'clamp(150px, 16vw, 245px)', tilt: '-2deg', speed: '1.32' }
+      { id: 'cutout-chandelier', src: 'assets/cutouts/cutout-chandelier.webp', albumIdx: 212, title: 'Met Opera Chandelier', date: 'October 2026', toast: 'Lincoln in the Bardo \u00B7 Metropolitan Opera', mapId: 'nyc-met-opera', pos: 'tr', width: 'clamp(150px, 16vw, 245px)', tilt: '-2deg', speed: '1.32' },
+      { id: 'cutout-biscoff', src: 'assets/cutouts/cutout-biscoff.webp', fullSrc: 'assets/cutouts/cutout-biscoff.webp', title: 'Lotus Biscoff', date: 'October 2026', toast: 'Lotus Biscoff \u00B7 Official 2026 Flight Snack', mapId: 'nyc-momath', pos: 'tl', width: 'clamp(145px, 15vw, 230px)', tilt: '-4deg', speed: '1.30' }
+    ],
+    'sf-november': [
+      { id: 'cutout-pineapple', src: 'assets/cutouts/cutout-pineapple.webp', fullSrc: 'assets/cutouts/cutout-pineapple.webp', title: 'Pineapple \u00B7 Tepache', date: 'November 2026', toast: 'Grocery-Store Pineapple \u00B7 Homemade Tepache', mapId: 'precita-park', pos: 'tr', width: 'clamp(135px, 14vw, 220px)', tilt: '-5deg', speed: '1.30' },
+      { id: 'cutout-aloe', src: 'assets/cutouts/cutout-aloe.webp', fullSrc: 'assets/cutouts/cutout-aloe.webp', title: 'Grocery-Store Aloe Leaf', date: 'November 2026', toast: 'Giant Grocery-Store Aloe Leaf', mapId: 'precita-park', pos: 'bl', width: 'clamp(145px, 15vw, 235px)', tilt: '6deg', speed: '1.28' }
     ],
     'texas-christmas': [
       { id: 'cutout-skyspace', src: 'assets/cutouts/cutout-skyspace.webp', albumIdx: 404, title: 'Turrell Skyspace', date: 'November 2026', toast: 'James Turrell Twilight Epiphany Skyspace', mapId: 'houston-rice-pavement', pos: 'tr', width: 'clamp(165px, 17vw, 265px)', tilt: '2deg', speed: '1.26' },
@@ -482,7 +487,7 @@
     if (hdrBtn) hdrBtn.textContent = `All ${TOTAL_MEDIA}`;
     const modalTitle = document.getElementById('gallery-dialog-title');
     if (modalTitle) modalTitle.textContent = `All ${TOTAL_MEDIA}`;
-    const totalStamps = ALL_SVG_OVERLAYS.length || 103;
+    const totalStamps = ALL_SVG_OVERLAYS.length || 100;
     const gmKicker = document.getElementById('passport-grandmaster-kicker');
     if (gmKicker) gmKicker.textContent = `\u2605 ${totalStamps} / ${totalStamps} Grandmaster Unlocked \u2605`;
     const iouStamp = document.getElementById('iou-stamp');
@@ -1780,6 +1785,44 @@
           minY: -140,
           maxY: 60,
           durMs: 1650
+        });
+        break;
+      case 'cutout-pineapple':
+        triggerAnimClass(holderEl, 'cutout-anim-pineapple', 1200);
+        playIndieChord();
+        spawnParticles(cx, cy - 12, {
+          glyphs: ['\u25CB', '\u25E6', '\u2726', '\u00B0'],
+          colors: ['#F6D27A', '#FFD97D', '#FFF0C2', '#FAF6EE'],
+          count: 18,
+          spreadX: 110,
+          minY: -155,
+          maxY: -35,
+          durMs: 1550
+        });
+        break;
+      case 'cutout-aloe':
+        triggerAnimClass(holderEl, 'cutout-anim-aloe', 1550);
+        spawnParticles(cx, cy, {
+          glyphs: ['\u2726', '\u2727', '\u2736', '\u2022'],
+          colors: ['#96E6A1', '#68C785', '#D9F7BE', '#FAF6EE'],
+          count: 16,
+          spreadX: 120,
+          minY: -130,
+          maxY: 25,
+          durMs: 1500
+        });
+        break;
+      case 'cutout-biscoff':
+        triggerAnimClass(holderEl, 'cutout-anim-biscoff', 1000);
+        playBubblePop();
+        spawnParticles(cx, cy - 10, {
+          glyphs: ['\u2726', '\u2605', '\u25C6', '\u2727'],
+          colors: ['#E89B54', '#F6D27A', '#DF6B55', '#FAF6EE'],
+          count: 16,
+          spreadX: 115,
+          minY: -130,
+          maxY: 20,
+          durMs: 1450
         });
         break;
       default:
