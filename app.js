@@ -18,11 +18,11 @@
   const SVG_TRIVIA_MAP = window.SVG_TRIVIA || {};
   const chaptersData = Array.isArray(window.TIMELINE_CHAPTERS) ? window.TIMELINE_CHAPTERS : [];
 
-  // Cute idle animation classes mapped to ALL 100 SVG stamps
+  // Cute idle animation classes mapped to ALL SVG stamps
   const SPIN_IDS = new Set(['svg-amoeba', 'svg-dilla-donut', 'svg-pavement-crooked', 'svg-wikipedia', 'svg-numero-group', 'svg-electrical-audio']);
-  const SWAY_IDS = new Set(['svg-pacifica-kite', 'svg-pacifica-wave', 'svg-austin-bats', 'svg-charlie-brown-tree', 'svg-redwoods', 'svg-arboretum', 'svg-karl-fog', 'svg-j-church']);
-  const FLOAT_IDS = new Set(['svg-klein', 'svg-euler-identity', 'svg-mobius-stoll', 'svg-contact', 'svg-griffith', 'svg-turrell', 'svg-stars', 'svg-ai-for-math', 'svg-knuth-tex', 'svg-momath', 'svg-fibonacci', 'svg-torus-knot', 'svg-konigsberg', 'svg-godel', 'svg-taxicab-1729']);
-  const PULSE_IDS = new Set(['svg-mpc-hiphop', 'svg-madvillain-mask', 'svg-pupper', 'svg-sheriff-dog', 'svg-sterngrove', 'svg-valkyries', 'svg-warriors', 'svg-zep', 'svg-bernal-tower', 'svg-sf-sutro', 'svg-wowee-zowee', 'svg-brighten-corners', 'svg-csh-twin-fantasy', 'svg-tribe-low-end', 'svg-wutang-36', 'svg-outkast-aquemini', 'svg-quasimoto']);
+  const SWAY_IDS = new Set(['svg-pacifica-kite', 'svg-pacifica-wave', 'svg-austin-bats', 'svg-charlie-brown-tree', 'svg-redwoods', 'svg-arboretum', 'svg-karl-fog', 'svg-j-church', 'svg-aloe-leaf']);
+  const FLOAT_IDS = new Set(['svg-klein', 'svg-euler-identity', 'svg-mobius-stoll', 'svg-contact', 'svg-griffith', 'svg-turrell', 'svg-stars', 'svg-ai-for-math', 'svg-knuth-tex', 'svg-momath', 'svg-fibonacci', 'svg-torus-knot', 'svg-konigsberg', 'svg-godel', 'svg-taxicab-1729', 'svg-pineapple-whole']);
+  const PULSE_IDS = new Set(['svg-mpc-hiphop', 'svg-madvillain-mask', 'svg-pupper', 'svg-sheriff-dog', 'svg-sterngrove', 'svg-valkyries', 'svg-warriors', 'svg-zep', 'svg-bernal-tower', 'svg-sf-sutro', 'svg-wowee-zowee', 'svg-brighten-corners', 'svg-csh-twin-fantasy', 'svg-tribe-low-end', 'svg-wutang-36', 'svg-outkast-aquemini', 'svg-quasimoto', 'svg-biscoff-cookies']);
   const FALLBACK_ANIMS = ['anim-float', 'anim-sway', 'anim-pulse'];
 
   function getStampAnimClass(id, index = 0) {
@@ -482,6 +482,11 @@
     if (hdrBtn) hdrBtn.textContent = `All ${TOTAL_MEDIA}`;
     const modalTitle = document.getElementById('gallery-dialog-title');
     if (modalTitle) modalTitle.textContent = `All ${TOTAL_MEDIA}`;
+    const totalStamps = ALL_SVG_OVERLAYS.length || 103;
+    const gmKicker = document.getElementById('passport-grandmaster-kicker');
+    if (gmKicker) gmKicker.textContent = `\u2605 ${totalStamps} / ${totalStamps} Grandmaster Unlocked \u2605`;
+    const iouStamp = document.getElementById('iou-stamp');
+    if (iouStamp) iouStamp.textContent = `SECRET UNLOCKED \u00B7 ${totalStamps} / ${totalStamps} STAMPS + BOOTLEG J-CARD`;
   }
 
   // Smooth jump from any cutout or SVG emblem straight to its pin on the interactive map
@@ -695,10 +700,10 @@
 
   function getItemAspectRatio(item) {
     let ar = 1.333;
-    if (item.src) {
-      ar = KNOWN_AR[item.src] || (450 / 600);
-    } else if (item.w && item.h) {
+    if (item.w && item.h) {
       ar = item.w / item.h;
+    } else if (item.src) {
+      ar = KNOWN_AR[item.src] || (450 / 600);
     }
     return Math.max(0.54, Math.min(2.15, ar));
   }
@@ -1070,7 +1075,7 @@
       // 5. Supplemental Location Plates
       supp.forEach((loc) => {
         const mIdx = masterLightboxList.length;
-        const entry = { src: loc.src, l: ch.dateLabel || '' };
+        const entry = { src: loc.src, l: ch.dateLabel || '', w: loc.w, h: loc.h };
         masterLightboxList.push(entry);
         tiles.push({ item: entry, masterIdx: mIdx, ar: getItemAspectRatio(entry), chipText: '' });
       });

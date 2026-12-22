@@ -653,5 +653,20 @@ window.SVG_TRIVIA = {
     tag: "ARCHITECTURE",
     title: "977 Feet of Three-Legged Steel",
     fact: "Completed in 1973 on Mount Sutro, the 977-foot red-and-white lattice tower holds two-thirds of its 3.7-million-pound total weight underground in concrete footings so it stays upright in major earthquakes."
+  },
+  "svg-pineapple-whole": {
+    tag: "SCIENCE",
+    title: "Rent-a-Pineapple & 200 Berries",
+    fact: "A pineapple is actually a fused cluster of 100 to 200 individual berries, and wild yeast on its skin ferments Mexican tepache in 48 hours. In 18th-century Europe, pineapples were so scarce that partygoers literally rented one for the evening just to carry under their arm."
+  },
+  "svg-aloe-leaf": {
+    tag: "SCIENCE",
+    title: "Night-Breathing Immortality Plant",
+    fact: "Aloe vera survives arid heat using CAM photosynthesis, keeping its stomata sealed all day and opening them only at night to take in carbon dioxide. Ancient Egyptians called it the 'plant of immortality' and placed leaves in pharaohs' burial chambers."
+  },
+  "svg-biscoff-cookies": {
+    tag: "OBSCURE TRIVIA",
+    title: "1.5 Billion Cookies in the Sky",
+    fact: "'Biscoff' is a portmanteau of Biscuit and Coffee, baked by Lotus Bakeries in Lembeke, Belgium since 1932 with caramelized brown sugar and cinnamon. Delta Air Lines has handed out more than 1.5 billion red-wrapped Biscoff packets at cruising altitude since 1985."
   }
 };

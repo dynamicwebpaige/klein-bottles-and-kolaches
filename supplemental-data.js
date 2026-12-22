@@ -98,6 +98,56 @@
       place: "Millennium Park, Chicago",
       chapterId: "chicago-wedding",
       mapId: "chicago"
+    },
+    {
+      id: "old-faithful-ca",
+      src: "assets/supplemental/old-faithful-ca.jpg",
+      title: "Old Faithful Geyser of California",
+      place: "Calistoga, California",
+      chapterId: "summer-concerts",
+      mapId: "old-faithful-ca",
+      w: 1200,
+      h: 1600
+    },
+    {
+      id: "petrified-forest-ca",
+      src: "assets/supplemental/petrified-forest-ca.jpg",
+      title: "The Petrified Forest",
+      place: "Calistoga, California",
+      chapterId: "summer-concerts",
+      mapId: "petrified-forest-ca",
+      w: 1600,
+      h: 1274
+    },
+    {
+      id: "sweeties-art-bar",
+      src: "assets/supplemental/sweeties-art-bar.jpg",
+      title: "Sweetie's Art Bar",
+      place: "North Beach, San Francisco",
+      chapterId: "rocky-sf",
+      mapId: "sweeties-art-bar",
+      w: 1600,
+      h: 1600
+    },
+    {
+      id: "umlauf-sculpture-garden",
+      src: "assets/supplemental/umlauf-sculpture-garden.jpg",
+      title: "Umlauf Sculpture Garden",
+      place: "Austin, Texas",
+      chapterId: "texas-christmas",
+      mapId: "umlauf-austin",
+      w: 991,
+      h: 742
+    },
+    {
+      id: "asian-art-voyager",
+      src: "assets/supplemental/asian-art-voyager.jpg",
+      title: "Asian Art Museum (Voyager Exhibit)",
+      place: "Civic Center, San Francisco",
+      chapterId: "sf-november",
+      mapId: "asian-art-voyager",
+      w: 860,
+      h: 575
     }
   ];
 })();

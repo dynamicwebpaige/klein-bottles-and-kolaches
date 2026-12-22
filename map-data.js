@@ -6,7 +6,7 @@
     all: {
       key: "all",
       label: "All 2026",
-      subtitle: "Home base at Precita Park to New York, 28 stops across our year",
+      subtitle: "Home base at Precita Park to New York, 33 stops across our year",
       center: [37.8, -96.5],
       zoom: 4,
       bounds: [
@@ -18,12 +18,12 @@
     bay: {
       key: "bay",
       label: "Bay Area & Pacifica",
-      subtitle: "San Francisco, Pacifica, Oakland, Marin & Stanford",
-      center: [37.72, -122.38],
-      zoom: 10,
+      subtitle: "San Francisco, Pacifica, Oakland, Marin, Calistoga & Stanford",
+      center: [37.85, -122.38],
+      zoom: 9,
       bounds: [
-        [37.38, -122.58],
-        [38.05, -122.12]
+        [37.38, -122.72],
+        [38.68, -122.05]
       ],
       color: "#B8860B"
     },
@@ -192,6 +192,28 @@
       photo: null
     },
     {
+      id: "sweeties-art-bar",
+      name: "Sweetie's Art Bar",
+      region: "bay",
+      lat: 37.8049,
+      lng: -122.4126,
+      date: "Sep 2026",
+      category: "San Francisco",
+      note: "North Beach drinks surrounded by floor-to-ceiling local paintings, quirky curiosities, and neighborhood warmth at Sweetie's Art Bar.",
+      photo: "assets/supplemental/sweeties-art-bar.jpg"
+    },
+    {
+      id: "asian-art-voyager",
+      name: "Asian Art Museum (Voyager Exhibit)",
+      region: "bay",
+      lat: 37.7802,
+      lng: -122.4162,
+      date: "Nov 2026",
+      category: "San Francisco",
+      note: "Spending an afternoon at the Asian Art Museum exploring the Voyager Golden Record exhibit and humanity's message into interstellar space.",
+      photo: "assets/supplemental/asian-art-voyager.jpg"
+    },
+    {
       id: "oakland-mosswood",
       name: "Oakland (Mosswood & Cliff Stoll Wishlist)",
       region: "bay",
@@ -212,6 +234,28 @@
       category: "North Bay",
       note: "Walking Frank Lloyd Wright's sweeping blue-roofed arches in Marin and hiking beneath towering California redwoods.",
       photo: "assets/featured/redwoods.jpg"
+    },
+    {
+      id: "old-faithful-ca",
+      name: "Old Faithful Geyser of California",
+      region: "bay",
+      lat: 38.5917,
+      lng: -122.5964,
+      date: "Jul 2026",
+      category: "Northern California",
+      note: "Watching the geothermal geyser shoot steam high into the Calistoga sky on our summer drive north through Napa Valley.",
+      photo: "assets/supplemental/old-faithful-ca.jpg"
+    },
+    {
+      id: "petrified-forest-ca",
+      name: "The Petrified Forest",
+      region: "bay",
+      lat: 38.5542,
+      lng: -122.6364,
+      date: "Jul 2026",
+      category: "Northern California",
+      note: "Walking the shaded Calistoga trail past three-million-year-old giant redwood trunks turned completely to stone.",
+      photo: "assets/supplemental/petrified-forest-ca.jpg"
     },
     {
       id: "stanford",
@@ -337,6 +381,17 @@
       category: "Austin, TX",
       note: "Completing our Texas Turrell double-header under the open twilight sky of The Color Inside at UT Austin.",
       photo: null
+    },
+    {
+      id: "umlauf-austin",
+      name: "Umlauf Sculpture Garden",
+      region: "texas",
+      lat: 30.264,
+      lng: -97.7654,
+      date: "Dec 19 - 20, 2026",
+      category: "Austin",
+      note: "Wandering shaded garden paths lined with expressive bronze and stone sculptures beside Zilker Park in Austin.",
+      photo: "assets/supplemental/umlauf-sculpture-garden.jpg"
     },
 
     // --- Chicago & NYC (forest #234236) ---
