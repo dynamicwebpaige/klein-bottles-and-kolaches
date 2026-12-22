@@ -2196,53 +2196,24 @@
     dlg.addEventListener('close', syncBodyModalLock);
   }
 
-  // Cute Animated Floating Welcome Cloud ("it's been a really rad year")
+  // Photorealistic Nano Banana 3 Traveling Cloud ("it's been a really rad year")
   function initWelcomeCloud() {
     const cloud = document.getElementById('welcome-cloud');
-    const dismissBtn = document.getElementById('welcome-cloud-dismiss');
     if (!cloud) return;
 
     let dismissed = false;
-    const driftAway = (startMusic) => {
+    const dissolveCloud = () => {
       if (dismissed) return;
       dismissed = true;
-      window.removeEventListener('scroll', onScrollDismiss);
-      if (startMusic) {
-        const audio = document.getElementById('bg-soundtrack');
-        if (audio && audio.paused) {
-          deckTogglePlay();
-        }
+      const audio = document.getElementById('bg-soundtrack');
+      if (audio && audio.paused) {
+        deckTogglePlay();
       }
       cloud.classList.add('is-drifting-away');
-      setTimeout(() => cloud.remove(), prefersReduced ? 50 : 720);
+      setTimeout(() => cloud.remove(), prefersReduced ? 50 : 760);
     };
 
-    const onScrollDismiss = () => {
-      if (window.scrollY > 120) driftAway(false);
-    };
-
-    cloud.addEventListener('click', (e) => {
-      if (dismissBtn && dismissBtn.contains(e.target)) return;
-      driftAway(true);
-    });
-
-    cloud.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        driftAway(true);
-      } else if (e.key === 'Escape') {
-        driftAway(false);
-      }
-    });
-
-    if (dismissBtn) {
-      dismissBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        driftAway(false);
-      });
-    }
-
-    window.addEventListener('scroll', onScrollDismiss, { passive: true });
+    cloud.addEventListener('click', dissolveCloud);
   }
 
   // Boot
